@@ -17,7 +17,7 @@ pipeline{
 	}
 	stage('archive'){
 	steps{
-	archiveArtifacts artifacts= 'target/*.war' archive
+	archiveArtifacts artifacts: 'target/*.war' fingerprint: true
 	}
 	}
 	stage('Run'){
@@ -31,4 +31,6 @@ pipeline{
 	failure {echo 'Build failed'}
 	}
 }
+
+
 
