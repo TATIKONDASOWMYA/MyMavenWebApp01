@@ -1,0 +1,34 @@
+pipeline{
+	agent any
+	
+	tools{
+	maven 'Maven'
+	}
+	
+	stages{
+	stage('CheckOut'){
+	steps{
+	git branch: 'master', url: 'https://github.com/TATIKONDASOWMYA/MyMavenWebApp01.git'
+	}
+	}
+	stage('Build'){
+	steps{
+	sh 'mvn clean package'}
+	}
+	stage('archive'){
+	steps{
+	archiveArtifacts artifacts= 'target/*.war' archive
+	}
+	}
+	stage('Run'){
+	steps{
+	sh 'mvn clean package'
+	}
+	}
+	}
+	post{
+	success {echo 'Build Successful'}
+	failure {echo 'Build failed'}
+	}
+}
+
