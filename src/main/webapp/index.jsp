@@ -1,9 +1,7 @@
 <html>
 <body>
-<<<<<<< HEAD
-<h2>Hello World! This is Sowmya</h2>
-=======
-<h2>Hello World!</h2>
->>>>>>> 0b64abb (First commit)
+
+<h2>Hello 1BI23CS211!</h2>
+
 </body>
 </html>
